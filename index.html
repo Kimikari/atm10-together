@@ -25,7 +25,7 @@ h2{font-size:22px;margin:6px 0 4px}h3{font-size:18px;margin:26px 0 8px}h4{font-s
 .btn{display:inline-block;background:var(--card2);border:1px solid var(--bd);color:var(--fg);padding:7px 13px;border-radius:9px;cursor:pointer;font:inherit;font-size:14px;text-decoration:none}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#0b0d10;font-weight:650}
 .bar{height:8px;background:var(--card2);border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-.small{font-size:14px;color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}#sync.ok{color:var(--acc)}
 input[type=search]{width:100%;background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:10px;padding:10px 12px;font-size:16px;margin:0}
 ul.its{list-style:none;padding:0;margin:4px 0 8px}
 li.it{display:flex;align-items:flex-start;gap:8px;padding:2px 0}
@@ -76,11 +76,11 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
     <h2 id="hi">Hi</h2><p class="lead">Your next steps. Tick one and the next appears.</p>
     <div class="card"><p class="nx" id="nexthead"></p><ul class="its" id="next"></ul><p id="nextnone" class="hide">All your steps are ticked.</p>
       <div class="row"><a class="btn pri" href="#plan">See the whole plan</a><span class="sp"></span></div>
-      <div class="bar"><i id="mybar"></i></div><div class="small"><span id="myp"></span> · saved in this browser, not shared between you</div></div>
+      <div class="bar"><i id="mybar"></i></div><div class="small"><span id="myp"></span><br><span id="sync"></span></div></div>
     <div class="card" data-for="kimi"><h3>Kimi's main keys</h3><div class="keys"><div><kbd>Caps Lock (hold)</kbd>Mine a whole vein</div><div><kbd>;</kbd>Quest book</div><div><kbd>B</kbd>Backpack</div><div><kbd>M</kbd>Claim land</div><div><kbd>J</kbd>Map</div><div><kbd>R / U</kbd>Recipe / uses (in menus)</div><div><kbd>Left Ctrl</kbd>Sneak</div><div><kbd>V</kbd>Jetpack</div></div><p class="small" style="margin:10px 0 0">All keys: <a href="#g-keys-1">Kimi's keys</a></p></div>
     <div class="card" data-for="lumi"><h3>Lumi's main keys</h3><div class="keys"><div><kbd>Caps Lock (hold)</kbd>Mine a whole vein</div><div><kbd>;</kbd>Quest book</div><div><kbd>B</kbd>Backpack</div><div><kbd>M</kbd>Claim land</div><div><kbd>J</kbd>Map</div><div><kbd>R / U</kbd>Recipe / uses (in menus)</div><div><kbd>Alt+C</kbd>Ars spell book</div><div><kbd>X / C</kbd>Spell wheel / cast</div></div><p class="small" style="margin:10px 0 0">All keys: <a href="#g-keys-0">Lumi's keys</a></p></div>
     <details><summary>7 rules that save hours</summary><div class="gb"><ol><li>Follow the quest book one chapter at a time; don't start ten mods at once.</li><li>Start slow things early: Mystical Agriculture, bees, Nether Stars.</li><li>One storage system only (AE2), and only one ME Controller group.</li><li>Energy Upgrades before Speed Upgrades.</li><li>Teleport Pad with empty hands; no quarries for Allthemodium.</li><li>Old YouTube tutorials are often wrong for this version (Infused Alloy = copper). Trust JEI.</li><li>Back up the world before big changes (Kimi, in the server panel).</li></ol></div></details>
-    <p class="small">For All the Mods 10 version 8.7. Item names, recipes and numbers were checked against the pack's own files on 17 Dec 2026. Ticks are saved in this browser only.</p>
+    <p class="small">For All the Mods 10 version 8.7. Item names, recipes and numbers were checked against the pack's own files on 17 Dec 2026. With the shared link, ticks sync between both of you.</p>
   </div>
 </section>
 <section id="plan">
@@ -263,7 +263,7 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 <li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-309a97e1"><span class="tx">500 different foods, 10 canisters of every colour: about <b>80 hearts</b> plus the Crystal Heart and gems.</span></label><i class="w w-both">Both</i></li>
 </ul>
 </details>
-  <p class="small" style="margin:18px 2px 0">To see each other's steps, pick <b>Both</b> at the top. <button class="btn" id="reset" style="margin-left:8px">Reset all ticks</button></p>
+  <p class="small" style="margin:18px 2px 0">To see each other's steps, pick <b>Both</b> at the top. <button class="btn" id="copycode" style="margin-left:8px">Copy my ticks</button> <button class="btn" id="pastecode">Add ticks from a code</button> <button class="btn" id="reset">Reset all ticks</button></p>
 </section>
 <section id="guides">
   <h2>Guides</h2><p class="lead">How each system works. Open only what you need.</p>
@@ -766,7 +766,7 @@ const mine=li=>who==='all'||!who||li.dataset.who==='both'||li.dataset.who===who;
 const ticked=li=>$('input',li).checked;
 function setBox(id,on){LS.set(KEY+id,on?'1':'0');$$('input[data-id="'+id+'"]').forEach(b=>b.checked=on)}
 $$('#plan input[data-id]').forEach(b=>{b.checked=LS.get(KEY+b.dataset.id)==='1'});
-document.addEventListener('change',e=>{const b=e.target;if(b.matches&&b.matches('input[data-id]')){const inNext=!!b.closest('#next');setBox(b.dataset.id,b.checked);refresh();if(inNext){const f=$('#next input');if(f)f.focus()}}});
+document.addEventListener('change',e=>{const b=e.target;if(b.matches&&b.matches('input[data-id]')){const inNext=!!b.closest('#next');setBox(b.dataset.id,b.checked);push(b.dataset.id,b.checked);refresh();if(inNext){const f=$('#next input');if(f)f.focus()}}});
 function refresh(){
   B.dataset.who=who||'all';
   $$('.who button').forEach(b=>{const on=b.dataset.w===who;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -801,7 +801,36 @@ function route(){const h=(location.hash||'#now').slice(1);const el=document.getE
   if(el&&el.tagName!=='SECTION'){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}else{if(sec&&sec.id==='plan'&&!searching())openCurrent();window.scrollTo(0,0)}}
 window.addEventListener('hashchange',()=>{if(q.value&&!['#plan','#guides'].includes(location.hash)){q.value='';search()}route()});
 $$('nav a').forEach(a=>a.addEventListener('click',()=>{if(q.value){q.value='';search()}}));
-$('#reset').addEventListener('click',()=>{if(confirm('Untick every box in this browser, for both players?')){$$('#plan input[data-id]').forEach(b=>setBox(b.dataset.id,false));refresh();openCurrent()}});
+$('#reset').addEventListener('click',()=>{if(confirm('Untick every box for both players? With sync on, this clears the ticks for both of you everywhere.')){$$('#plan input[data-id]').forEach(b=>{if(b.checked)push(b.dataset.id,false);setBox(b.dataset.id,false)});refresh();openCurrent()}});
+
+const SYNC_DB='';
+let room=P.get('room')||LS.get('atm10:room')||'';if(P.get('room'))LS.set('atm10:room',room);
+const syncOn=!!SYNC_DB&&/^[A-Za-z0-9_-]{20,64}$/.test(room);
+const PK='atm10sync:pending:'+room;let pending={};try{pending=JSON.parse(LS.get(PK)||'{}')}catch(e){}
+const savePending=()=>LS.set(PK,JSON.stringify(pending));
+function status(t,ok){const e=$('#sync');if(e){e.textContent=t;e.classList.toggle('ok',!!ok)}}
+function hhmm(){return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function push(id,on){if(!syncOn)return;pending[id]=on;savePending();sync()}
+let busy=false,again=false;
+async function sync(){if(!syncOn)return;if(busy){again=true;return}busy=true;
+  try{for(const id of Object.keys(pending)){const v=pending[id];
+      const r=await fetch(SYNC_DB+'/'+room+'/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify(v)});
+      if(!r.ok)throw new Error('write '+r.status);if(pending[id]===v){delete pending[id];savePending()}}
+    const r=await fetch(SYNC_DB+'/'+room+'.json',{cache:'no-store'});if(!r.ok)throw new Error('read '+r.status);
+    const s=(await r.json())||{};let changed=false;
+    $$('#plan input[data-id]').forEach(b=>{const id=b.dataset.id;const v=(id in pending)?pending[id]:s[id]===true;if(b.checked!==v){setBox(id,v);changed=true}});
+    if(changed)refresh();status('Synced between you · '+hhmm(),true)}
+  catch(e){status('Sync offline: your ticks are kept here and sent when it works again')}
+  finally{busy=false;if(again){again=false;sync()}}}
+if(syncOn){const MK='atm10sync:merged:'+room;
+  if(!LS.get(MK)){$$('#plan input[data-id]').forEach(b=>{if(b.checked&&!(b.dataset.id in pending))pending[b.dataset.id]=true});savePending();LS.set(MK,'1')}
+  status('Connecting…');sync();setInterval(()=>{if(!document.hidden)sync()},15000);
+  window.addEventListener('focus',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
+else status(SYNC_DB?'Saved in this browser only: open the shared link from Kimi to sync':'Saved in this browser only');
+$('#copycode').addEventListener('click',async()=>{const ids=$$('#plan input[data-id]').filter(b=>b.checked).map(b=>b.dataset.id);const code='ATM10:'+ids.join(',');
+  try{await navigator.clipboard.writeText(code);alert(ids.length+' ticks copied. Paste them to the other person.')}catch(e){prompt('Copy this code:',code)}});
+$('#pastecode').addEventListener('click',()=>{const c=(prompt('Paste a ticks code:')||'').trim();if(!c.startsWith('ATM10:'))return;let n=0;
+  c.slice(6).split(',').forEach(id=>{const b=$('#plan input[data-id="'+CSS.escape(id)+'"]');if(b&&!b.checked){setBox(id,true);push(id,true);n++}});refresh();alert(n+' new ticks added.')});
 refresh();openCurrent();route();
 if(P.get('q')){location.hash='#plan';q.value=P.get('q');search()}
 </script></body></html>
