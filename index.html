@@ -80,7 +80,7 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
     <div class="card" data-for="kimi"><h3>Kimi's main keys</h3><div class="keys"><div><kbd>Caps Lock (hold)</kbd>Mine a whole vein</div><div><kbd>;</kbd>Quest book</div><div><kbd>B</kbd>Backpack</div><div><kbd>M</kbd>Claim land</div><div><kbd>J</kbd>Map</div><div><kbd>R / U</kbd>Recipe / uses (in menus)</div><div><kbd>Left Ctrl</kbd>Sneak</div><div><kbd>V</kbd>Jetpack</div></div><p class="small" style="margin:10px 0 0">All keys: <a href="#g-keys-1">Kimi's keys</a></p></div>
     <div class="card" data-for="lumi"><h3>Lumi's main keys</h3><div class="keys"><div><kbd>Caps Lock (hold)</kbd>Mine a whole vein</div><div><kbd>;</kbd>Quest book</div><div><kbd>B</kbd>Backpack</div><div><kbd>M</kbd>Claim land</div><div><kbd>J</kbd>Map</div><div><kbd>R / U</kbd>Recipe / uses (in menus)</div><div><kbd>Alt+C</kbd>Ars spell book</div><div><kbd>X / C</kbd>Spell wheel / cast</div></div><p class="small" style="margin:10px 0 0">All keys: <a href="#g-keys-0">Lumi's keys</a></p></div>
     <details><summary>7 rules that save hours</summary><div class="gb"><ol><li>Follow the quest book one chapter at a time; don't start ten mods at once.</li><li>Start slow things early: Mystical Agriculture, bees, Nether Stars.</li><li>One storage system only (AE2), and only one ME Controller group.</li><li>Energy Upgrades before Speed Upgrades.</li><li>Teleport Pad with empty hands; no quarries for Allthemodium.</li><li>Old YouTube tutorials are often wrong for this version (Infused Alloy = copper). Trust JEI.</li><li>Back up the world before big changes (Kimi, in the server panel).</li></ol></div></details>
-    <p class="small">For All the Mods 10 version 8.7. Item names, recipes and numbers were checked against the pack's own files on 17 Dec 2026. Ticks are saved in this browser; use Copy my ticks on the Plan tab to pass them on.</p>
+    <p class="small">For All the Mods 10 version 8.7. Item names, recipes and numbers were checked against the pack's own files on 17 Dec 2026. With the shared link, ticks sync between both of you.</p>
   </div>
 </section>
 <section id="plan">
@@ -803,7 +803,7 @@ window.addEventListener('hashchange',()=>{if(q.value&&!['#plan','#guides'].inclu
 $$('nav a').forEach(a=>a.addEventListener('click',()=>{if(q.value){q.value='';search()}}));
 $('#reset').addEventListener('click',()=>{if(confirm('Untick every box for both players? With sync on, this clears the ticks for both of you everywhere.')){$$('#plan input[data-id]').forEach(b=>{if(b.checked)push(b.dataset.id,false);setBox(b.dataset.id,false)});refresh();openCurrent()}});
 
-const SYNC_DB='';
+const SYNC_DB='https://together-a6289-default-rtdb.firebaseio.com';
 const RX=/^[A-Za-z0-9_-]{20,64}$/;const qr=P.get('room');let badLink=false;if(qr&&RX.test(qr))LS.set('atm10:room',qr);else if(qr)badLink=true;let room=LS.get('atm10:room')||'';
 const syncOn=!!SYNC_DB&&RX.test(room);
 const PK='atm10sync:pending:'+room;let pending={};try{pending=JSON.parse(LS.get(PK)||'{}')}catch(e){}
