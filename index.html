@@ -804,8 +804,8 @@ $$('nav a').forEach(a=>a.addEventListener('click',()=>{if(q.value){q.value='';se
 $('#reset').addEventListener('click',()=>{if(confirm('Untick every box for both players? With sync on, this clears the ticks for both of you everywhere.')){$$('#plan input[data-id]').forEach(b=>{if(b.checked)push(b.dataset.id,false);setBox(b.dataset.id,false)});refresh();openCurrent()}});
 
 const SYNC_DB='';
-let room=P.get('room')||LS.get('atm10:room')||'';if(P.get('room'))LS.set('atm10:room',room);
-const syncOn=!!SYNC_DB&&/^[A-Za-z0-9_-]{20,64}$/.test(room);
+const RX=/^[A-Za-z0-9_-]{20,64}$/;const qr=P.get('room');let badLink=false;if(qr&&RX.test(qr))LS.set('atm10:room',qr);else if(qr)badLink=true;let room=LS.get('atm10:room')||'';
+const syncOn=!!SYNC_DB&&RX.test(room);
 const PK='atm10sync:pending:'+room;let pending={};try{pending=JSON.parse(LS.get(PK)||'{}')}catch(e){}
 const savePending=()=>LS.set(PK,JSON.stringify(pending));
 function status(t,ok){const e=$('#sync');if(e){e.textContent=t;e.classList.toggle('ok',!!ok)}}
@@ -818,15 +818,15 @@ async function sync(){if(!syncOn)return;if(busy){again=true;return}busy=true;
       if(!r.ok)throw new Error('write '+r.status);if(pending[id]===v){delete pending[id];savePending()}}
     const r=await fetch(SYNC_DB+'/'+room+'.json',{cache:'no-store'});if(!r.ok)throw new Error('read '+r.status);
     const s=(await r.json())||{};let changed=false;
-    $$('#plan input[data-id]').forEach(b=>{const id=b.dataset.id;const v=(id in pending)?pending[id]:s[id]===true;if(b.checked!==v){setBox(id,v);changed=true}});
-    if(changed)refresh();status('Synced between you · '+hhmm(),true)}
+    let up=false;$$('#plan input[data-id]').forEach(b=>{const id=b.dataset.id;let v;if(id in pending)v=pending[id];else if(s[id]===true||s[id]===false)v=s[id];else{v=b.checked;if(v){pending[id]=true;up=true}}if(b.checked!==v){setBox(id,v);changed=true}});
+    if(up){savePending();again=true}if(changed)refresh();status(Object.keys(pending).length?'Sending ticks…':'Synced between you · '+hhmm(),!Object.keys(pending).length)}
   catch(e){status('Sync offline: your ticks are kept here and sent when it works again')}
   finally{busy=false;if(again){again=false;sync()}}}
 if(syncOn){const MK='atm10sync:merged:'+room;
   if(!LS.get(MK)){$$('#plan input[data-id]').forEach(b=>{if(b.checked&&!(b.dataset.id in pending))pending[b.dataset.id]=true});savePending();LS.set(MK,'1')}
   status('Connecting…');sync();setInterval(()=>{if(!document.hidden)sync()},15000);
   window.addEventListener('focus',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
-else status(SYNC_DB?'Saved in this browser only: open the shared link from Kimi to sync':'Saved in this browser only');
+else status(badLink?'That shared link looks broken: ask Kimi for it again':SYNC_DB?'Saved in this browser only: open the shared link from Kimi to sync':'Saved in this browser only');
 $('#copycode').addEventListener('click',async()=>{const ids=$$('#plan input[data-id]').filter(b=>b.checked).map(b=>b.dataset.id);const code='ATM10:'+ids.join(',');
   try{await navigator.clipboard.writeText(code);alert(ids.length+' ticks copied. Paste them to the other person.')}catch(e){prompt('Copy this code:',code)}});
 $('#pastecode').addEventListener('click',()=>{const c=(prompt('Paste a ticks code:')||'').trim();if(!c.startsWith('ATM10:'))return;let n=0;
