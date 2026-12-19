@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATM10 together</title><meta name="description" content="A two-player plan for All the Mods 10: what to do next, by person."><meta name="robots" content="noindex">
 <style>
-:root{--bg:#0e1014;--card:#161920;--card2:#1c2029;--fg:#ecedf0;--mut:#9aa1ad;--bd:#272c37;--k:#7fd06c;--l:#f3a6c8;--acc:var(--k)}
+:root{--bg:#0e1014;--card:#161920;--card2:#1c2029;--fg:#ecedf0;--mut:#aab1be;--bd:#272c37;--k:#7fd06c;--l:#f3a6c8;--acc:var(--k)}
 body[data-who=lumi]{--acc:var(--l)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -32,11 +32,11 @@ li.it{display:flex;align-items:flex-start;gap:8px;padding:2px 0}
 li.it label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 6px;border-radius:8px;flex:1;min-width:0}
 li.it label:hover{background:var(--card2)}
 li.it input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
-li.it input:checked+.tx{opacity:.42;text-decoration:line-through}
+li.it input:checked+.tx{color:var(--mut);text-decoration:line-through}
 ul.sub{margin:4px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}
 .w{font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px;margin-top:9px;flex:none;border:1px solid var(--bd);color:var(--mut)}
 .w-kimi{color:var(--k);border-color:#2c4a2a}.w-lumi{color:var(--l);border-color:#56304a}
-body:not([data-who=all]) .w{display:none}body.searching .w{display:inline-block}
+body:not([data-who=all]) .w:not(.w-both){display:none}body.searching .w{display:inline-block}.w-both{color:#d9c38a;border-color:#4a4330}
 body[data-who=kimi]:not(.searching) li.it[data-who=lumi],body[data-who=lumi]:not(.searching) li.it[data-who=kimi]{display:none}
 h4.gh.empty,ul.its.empty{display:none}
 details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:8px 0;overflow:hidden}
@@ -56,10 +56,26 @@ code{background:#232834;padding:1px 6px;border-radius:5px;font-size:.92em}
 th,td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:13px}
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
 .keys div{background:var(--card2);border-radius:9px;padding:8px 10px;font-size:14px}.keys kbd{display:block;font:600 15px ui-monospace,Consolas,monospace;color:var(--acc)}
-.hide,.nohit{display:none!important}details,h2,h3,.grp{scroll-margin-top:112px}
+.hide,.nohit{display:none!important}
+.who button,.btn,nav a{min-height:44px}.who button{min-height:38px}li.it label{min-height:44px;padding:9px 8px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.chip{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--bd);color:var(--mut)}.chip.ok{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+#next li.it{font-size:18px;font-weight:550}#next li.it label{padding:12px 8px}#next li.it input{width:24px;height:24px}
+#more li.it{font-size:15px}.morewrap{margin:4px 0 6px;background:var(--card2);border:0}.morewrap summary{padding:10px 12px;font-weight:500;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:#232834;border:1px solid var(--bd);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:20;transition:transform .2s;box-shadow:0 6px 24px #0008}
+.toast.show{transform:translate(-50%,0)}
+.banner{background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,var(--bd));border-radius:12px;padding:10px 14px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 4px}
+.door{display:block;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;color:var(--fg);text-decoration:none}.door b{display:block;font-size:17px}.door span{color:var(--mut);font-size:14px}
+.door[data-who=kimi]{border-left:3px solid var(--k)}.door[data-who=lumi]{border-left:3px solid var(--l)}
+body[data-who=lumi] .door[data-who=lumi],body[data-who=kimi] .door[data-who=kimi]{order:-1}
+.grp.off{display:none}body.searching .grp.off{display:block}
+.places{display:flex;flex-direction:column;gap:6px}.pl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px}
+.pl .xy{font:600 15px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--acc);text-align:right;white-space:nowrap}.pl>.small{grid-column:1/-1}
+@media(max-width:560px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys kbd{overflow-wrap:anywhere}.who button{padding-inline:10px}}details,h2,h3,.grp{scroll-margin-top:112px}
 #sbar{display:none;margin:0 0 10px}body[data-tab=plan] #sbar,body[data-tab=guides] #sbar,body.searching #sbar{display:block}
-.nx{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:0 0 6px 6px}.jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
-body.searching main>section{display:none}body.searching #plan,body.searching #guides{display:block}body.searching #plan>h2,body.searching #plan>.lead,body.searching #guides>.lead,body.searching .jump{display:none}
+.nx{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:0 0 6px 6px}.jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}li.it.flash label{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+body.searching main>section{display:none}body.searching #plan,body.searching #guides{display:block}body.searching #plan>.row,body.searching #plan>.lead,body.searching #jump,body.searching #guides>.lead,body.searching #doors,body.searching #alltopics{display:none}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick button{padding:18px;font-size:18px;border-radius:12px;border:1px solid var(--bd);background:var(--card2);color:var(--fg);cursor:pointer;font-weight:650}
 .pick button:first-child{border-color:#2c4a2a;color:var(--k)}.pick button:last-child{border-color:#56304a;color:var(--l)}
 @media(max-width:560px){.top h1 span{display:none}summary .s{display:none}main{padding:12px 12px 80px}}
@@ -70,13 +86,14 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 <main>
 <div id="sbar"><input type="search" id="q" placeholder="Search the plan and the guides…" aria-label="Search the plan and the guides"><p id="nores" class="hide" style="margin:10px 2px">No results.</p></div>
 <section id="now">
-  <div class="card" id="pickcard"><h3>Who's playing?</h3><p class="lead">Pick once. You'll only see your own steps, and you can switch at the top any time.</p>
+  <div class="card" id="pickcard"><h3>Who's playing?</h3><p class="lead">Pick your name. You'll see your own steps plus the ones you do together. Switch at the top any time.</p>
     <div class="pick"><button data-w="kimi">Kimi</button><button data-w="lumi">Lumi</button></div></div>
   <div id="home">
-    <h2 id="hi">Hi</h2><p class="lead">Your next steps. Tick one and the next appears.</p>
+    <div class="banner hide" id="banner"><span class="sp">New world since 17 Dec: start with <b>New world: do this first</b>.</span><button class="btn" id="bannerx" aria-label="Dismiss">OK</button></div>
+    <div class="row"><h2 id="hi" class="sp">Next step</h2><span class="chip" data-sync id="sync"></span></div>
     <div class="card"><p class="nx" id="nexthead"></p><ul class="its" id="next"></ul><p id="nextnone" class="hide">All your steps are ticked.</p>
-      <div class="row"><a class="btn pri" href="#plan">See the whole plan</a><span class="sp"></span></div>
-      <div class="bar"><i id="mybar"></i></div><div class="small"><span id="myp"></span><br><span id="sync"></span></div></div>
+      <details class="morewrap" id="morewrap"><summary><span>Coming up · <span id="morecount"></span> more</span></summary><ul class="its" id="more"></ul></details>
+      <div class="bar"><i id="mybar"></i></div><div class="row"><span class="small sp" id="myp"></span><a class="btn" href="#plan">Whole plan</a></div></div>
     <div class="card" data-for="kimi"><h3>Kimi's main keys</h3><div class="keys"><div><kbd>Caps Lock (hold)</kbd>Mine a whole vein</div><div><kbd>;</kbd>Quest book</div><div><kbd>B</kbd>Backpack</div><div><kbd>M</kbd>Claim land</div><div><kbd>J</kbd>Map</div><div><kbd>R / U</kbd>Recipe / uses (in menus)</div><div><kbd>Left Ctrl</kbd>Sneak</div><div><kbd>V</kbd>Jetpack</div></div><p class="small" style="margin:10px 0 0">All keys: <a href="#g-keys-1">Kimi's keys</a></p></div>
     <div class="card" data-for="lumi"><h3>Lumi's main keys</h3><div class="keys"><div><kbd>Caps Lock (hold)</kbd>Mine a whole vein</div><div><kbd>;</kbd>Quest book</div><div><kbd>B</kbd>Backpack</div><div><kbd>M</kbd>Claim land</div><div><kbd>J</kbd>Map</div><div><kbd>R / U</kbd>Recipe / uses (in menus)</div><div><kbd>Alt+C</kbd>Ars spell book</div><div><kbd>X / C</kbd>Spell wheel / cast</div></div><p class="small" style="margin:10px 0 0">All keys: <a href="#g-keys-0">Lumi's keys</a></p></div>
     <details><summary>7 rules that save hours</summary><div class="gb"><ol><li>Follow the quest book one chapter at a time; don't start ten mods at once.</li><li>Start slow things early: Mystical Agriculture, bees, Nether Stars.</li><li>One storage system only (AE2), and only one ME Controller group.</li><li>Energy Upgrades before Speed Upgrades.</li><li>Teleport Pad with empty hands; no quarries for Allthemodium.</li><li>Old YouTube tutorials are often wrong for this version (Infused Alloy = copper). Trust JEI.</li><li>Back up the world before big changes (Kimi, in the server panel).</li></ol></div></details>
@@ -84,7 +101,8 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
   </div>
 </section>
 <section id="plan">
-  <h2>The plan</h2><p class="lead">Six phases, first day to the ATM Star. Your current phase is open.</p>
+  <div class="row"><h2 class="sp">The plan</h2><span class="chip" data-sync></span></div><p class="lead">Six phases, first day to the ATM Star. Your current phase is open.</p>
+  <button class="btn pri" id="jump" style="margin:0 0 10px">Jump to my next step</button>
   <details class="ph" id="p0"><summary><span class="t">New world: do this first</span><span class="s"></span><span class="cnt" data-cnt></span></summary>
 <ul class="its">
 <li class="it" data-who="kimi" data-ph="New world: do this first"><label><input type="checkbox" data-id="world-13c3b90e"><span class="tx">Type <code>/gamerule spawnRadius 0</code> so everyone appears on the same block.</span></label><i class="w w-kimi">Kimi</i></li>
@@ -99,17 +117,17 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 </details>
 <details class="ph" id="p1"><summary><span class="t">1 · First day</span><span class="s">survive and set up</span><span class="cnt" data-cnt></span></summary>
 <ul class="its">
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-2ed8e6ab"><span class="tx">Punch trees, make a crafting table, wooden then stone tools.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-27ee0b9"><span class="tx">Grab grass seeds; plant wheat by water; kill a few animals for food.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-64e39d0c"><span class="tx">Build a small shelter at the base spot before night; place a bed and <b>sleep in it once</b> so you respawn there. Torches inside and around.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-c2878c85"><span class="tx">Craft a <b>Sophisticated Backpack</b> (<b>B</b> to open) as soon as you have leather and string (flax string works). Later add <b>Pickup</b> and <b>Stack</b> upgrades to it.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-ab347365"><span class="tx">Mine down for coal, iron and copper. Hold <b>Caps Lock</b> while mining an ore to take the whole vein (FTB Ultimine).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-94c6f95e"><span class="tx">Make iron tools, <b>iron armor and a shield</b>. A <b>Silent Gear</b> pickaxe or a <b>Paxel</b> saves slots later.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-ca16b7a8"><span class="tx">Make an <b>Iron Furnace</b> (much faster than a vanilla one).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-3d401f44"><span class="tx">Keep every <b>Inferium Essence</b> (green) you get from mobs and ore, and every <b>Prosperity Shard</b> (blue).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-af9a5cd8"><span class="tx">Open the quest book and finish the first Getting Started quests for free loot.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-21660261"><span class="tx">Press <b>M</b> and claim the chunks of your base with FTB Chunks (protects it). Later force-load the chunks with farms, power and storage.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-4d3af381"><span class="tx">If you die: the grave mod keeps your items where you died. Keep a spare set of tools and armor in a chest at base.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-2ed8e6ab"><span class="tx">Punch trees, make a crafting table, wooden then stone tools.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-27ee0b9"><span class="tx">Grab grass seeds; plant wheat by water; kill a few animals for food.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-64e39d0c"><span class="tx">Build a small shelter at the base spot before night; place a bed and <b>sleep in it once</b> so you respawn there. Torches inside and around.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-c2878c85"><span class="tx">Craft a <b>Sophisticated Backpack</b> (<b>B</b> to open) as soon as you have leather and string (flax string works). Later add <b>Pickup</b> and <b>Stack</b> upgrades to it.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-ab347365"><span class="tx">Mine down for coal, iron and copper. Hold <b>Caps Lock</b> while mining an ore to take the whole vein (FTB Ultimine).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-94c6f95e"><span class="tx">Make iron tools, <b>iron armor and a shield</b>. A <b>Silent Gear</b> pickaxe or a <b>Paxel</b> saves slots later.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-ca16b7a8"><span class="tx">Make an <b>Iron Furnace</b> (much faster than a vanilla one).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-3d401f44"><span class="tx">Keep every <b>Inferium Essence</b> (green) you get from mobs and ore, and every <b>Prosperity Shard</b> (blue).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-af9a5cd8"><span class="tx">Open the quest book and finish the first Getting Started quests for free loot.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-21660261"><span class="tx">Press <b>M</b> and claim the chunks of your base with FTB Chunks (protects it). Later force-load the chunks with farms, power and storage.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="1 · First day"><label><input type="checkbox" data-id="checklist-4d3af381"><span class="tx">If you die: the grave mod keeps your items where you died. Keep a spare set of tools and armor in a chest at base.</span></label><i class="w w-both">Together</i></li>
 </ul>
 </details>
 <details class="ph" id="p2"><summary><span class="t">2 · First week</span><span class="s">base, food, first machines</span><span class="cnt" data-cnt></span></summary>
@@ -120,16 +138,16 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 <li class="it" data-who="lumi" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-5b724a99"><span class="tx">Farmer's Delight: knife, Cutting Board, Stove + Cooking Pot. Eat stews; they feed far better than bread.</span></label><i class="w w-lumi">Lumi</i></li>
 <li class="it" data-who="lumi" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-a46f813a"><span class="tx">Animal pen with cows, sheep and chickens.</span></label><i class="w w-lumi">Lumi</i></li>
 <li class="it" data-who="lumi" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-dbdbc81a"><span class="tx">When you can afford it (diamonds + gold blocks): <b>Mega Torch</b> near the base: stops monsters spawning naturally within 64 blocks.</span></label><i class="w w-lumi">Lumi</i></li>
-<li class="it" data-who="both" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-df56345d"><span class="tx">Bring storage: Sophisticated Storage chests or Functional Storage drawers for bulk items.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-df56345d"><span class="tx">Bring storage: Sophisticated Storage chests or Functional Storage drawers for bulk items.</span></label><i class="w w-both">Together</i></li>
 </ul>
 <h4 class="gh">Diamonds and gold</h4>
 <ul class="its">
-<li class="it" data-who="both" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-b1eb4abc"><span class="tx">Mine diamonds (deep, around Y −59) and gold. Save diamonds for: a diamond pickaxe, the Infusion Crystal, and AE2 processors. Upgrade to diamond armor.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-b1eb4abc"><span class="tx">Mine diamonds (deep, around Y −59) and gold. Save diamonds for: a diamond pickaxe, the Infusion Crystal, and AE2 processors. Upgrade to diamond armor.</span></label><i class="w w-both">Together</i></li>
 </ul>
 <h4 class="gh">The Nether (needed for quartz, blaze rods and netherite)</h4>
 <ul class="its">
-<li class="it" data-who="both" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-94cd9cb1"><span class="tx">Build a Nether portal (10 obsidian, flint and steel). Bring armor, food and spare blocks.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-67120493"><span class="tx">Collect <b>Nether Quartz</b>, <b>blaze rods</b>, soul sand and <b>Ancient Debris</b>. Look in Bastion chests for the <b>Netherite Upgrade Template</b>.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-94cd9cb1"><span class="tx">Build a Nether portal (10 obsidian, flint and steel). Bring armor, food and spare blocks.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="2 · First week"><label><input type="checkbox" data-id="checklist-67120493"><span class="tx">Collect <b>Nether Quartz</b>, <b>blaze rods</b>, soul sand and <b>Ancient Debris</b>. Look in Bastion chests for the <b>Netherite Upgrade Template</b>.</span></label><i class="w w-both">Together</i></li>
 </ul>
 <h4 class="gh">Mystical Agriculture start</h4>
 <ul class="its">
@@ -188,10 +206,10 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 </details>
 <details class="ph" id="p4"><summary><span class="t">4 · Mid game</span><span class="s">Nether, Allthemodium, automation</span><span class="cnt" data-cnt></span></summary>
 <ul class="its">
-<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-4e39d9f"><span class="tx"><b>Netherite:</b> 4 Netherite Scraps + 4 gold → ingot; smith your diamond pickaxe, tools and armor into Netherite with the template. Each upgrade <b>uses up</b> a template: copy it first (template + 7 diamonds + netherrack → 2 templates). You need a <b>Netherite-tier pickaxe</b> for Allthemodium.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-f1f91a32"><span class="tx">Find <b>Allthemodium ore</b> in the Deep Dark (walls around Ancient Cities). Bring Night Vision, sneak, avoid triggering sculk shriekers so the <b>Warden</b> doesn't spawn. Find the first ore by eye; Ore Sight potions help once you have them. Don't quarry for it: quarries destroy it.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-aa091a54"><span class="tx">In Ancient Cities brush <b>suspicious clay</b> for the Allthemodium smithing template.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-91acc64"><span class="tx"><b>Teleport Pad:</b> 4 Allthemodium nuggets + 1 Ender Pearl. Sneak-right-click it (sneak is <b>Left Ctrl</b> for Kimi, <b>Left Shift</b> for Lumi) with <b>both hands empty</b>.<ul class=sub><li>In the Overworld → <b>Mining Dimension</b>: flat, nearly every ore, no mobs. Big mining trips go here.</li><li>In the Nether → <b>The Other</b>: Vibranium.</li></ul></span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-4e39d9f"><span class="tx"><b>Netherite:</b> 4 Netherite Scraps + 4 gold → ingot; smith your diamond pickaxe, tools and armor into Netherite with the template. Each upgrade <b>uses up</b> a template: copy it first (template + 7 diamonds + netherrack → 2 templates). You need a <b>Netherite-tier pickaxe</b> for Allthemodium.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-f1f91a32"><span class="tx">Find <b>Allthemodium ore</b> in the Deep Dark (walls around Ancient Cities). Bring Night Vision, sneak, avoid triggering sculk shriekers so the <b>Warden</b> doesn't spawn. Find the first ore by eye; Ore Sight potions help once you have them. Don't quarry for it: quarries destroy it.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-aa091a54"><span class="tx">In Ancient Cities brush <b>suspicious clay</b> for the Allthemodium smithing template.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-91acc64"><span class="tx"><b>Teleport Pad:</b> 4 Allthemodium nuggets + 1 Ender Pearl. Sneak-right-click it (sneak is <b>Left Ctrl</b> for Kimi, <b>Left Shift</b> for Lumi) with <b>both hands empty</b>.<ul class=sub><li>In the Overworld → <b>Mining Dimension</b>: flat, nearly every ore, no mobs. Big mining trips go here.</li><li>In the Nether → <b>The Other</b>: Vibranium.</li></ul></span></label><i class="w w-both">Together</i></li>
 <li class="it" data-who="kimi" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-171c89a0"><span class="tx"><b>ME Controller</b> when you have more than 8 channel-using AE2 devices (controller blocks must form one connected group, max 7×7×7).</span></label><i class="w w-kimi">Kimi</i></li>
 <li class="it" data-who="kimi" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-136bfee4"><span class="tx"><b>Autocrafting:</b> Pattern Encoding Terminal + Blank Patterns, Pattern Provider + Molecular Assembler + Crafting Storage. Automate common parts. For machine (processing) patterns, the machine's output must flow back into the network.</span></label><i class="w w-kimi">Kimi</i></li>
 <li class="it" data-who="kimi" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-9740e281"><span class="tx"><b>Hostile Neural Networks</b> now, not later: Model Framework → right-click a mob → Deep Learner → kill until the model is Basic → Simulation Chamber with Prediction Matrices → Loot Fabricator. This is how you'll get mob drops and, later, Nether Stars in bulk.</span></label><i class="w w-kimi">Kimi</i></li>
@@ -201,13 +219,13 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 <li class="it" data-who="lumi" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-11a0e2bf"><span class="tx">Mystical Agriculture: <b>Master Infusion Crystal</b>, higher essence tiers, diamond/emerald seeds.</span></label><i class="w w-lumi">Lumi</i></li>
 <li class="it" data-who="lumi" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-1bc85e4f"><span class="tx">Bees: redstone, coal and lapis bees (diamond bees need an Ender bee from the End: later).</span></label><i class="w w-lumi">Lumi</i></li>
 <li class="it" data-who="kimi" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-a8a57242"><span class="tx">Industrial Foregoing for automatic farms and plastic.</span></label><i class="w w-kimi">Kimi</i></li>
-<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-d6006493"><span class="tx"><b>Apotheosis world tiers</b> (Haven → Frontier → Ascent → Summit → Pinnacle): raise the tier as your gear gets better; higher tiers give better loot and harder mobs.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-d6006493"><span class="tx"><b>Apotheosis world tiers</b> (Haven → Frontier → Ascent → Summit → Pinnacle): raise the tier as your gear gets better; higher tiers give better loot and harder mobs.</span></label><i class="w w-both">Together</i></li>
 </ul>
 <h4 class="gh">The End</h4>
 <ul class="its">
-<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-6f6690ce"><span class="tx">Eyes of Ender (ender pearls + blaze powder) → stronghold → kill the <b>Ender Dragon</b>.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-70c912dd"><span class="tx">End Cities: <b>Elytra</b> (in the End <b>ship</b> next to some cities) and shulker shells for shulker boxes. An <b>Iron Jetpack</b> (<b>V</b>) is the other way to fly.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-a283faf2"><span class="tx">A Teleport Pad placed in the End goes to <b>The Beyond</b>.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-6f6690ce"><span class="tx">Eyes of Ender (ender pearls + blaze powder) → stronghold → kill the <b>Ender Dragon</b>.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-70c912dd"><span class="tx">End Cities: <b>Elytra</b> (in the End <b>ship</b> next to some cities) and shulker shells for shulker boxes. An <b>Iron Jetpack</b> (<b>V</b>) is the other way to fly.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="4 · Mid game"><label><input type="checkbox" data-id="checklist-a283faf2"><span class="tx">A Teleport Pad placed in the End goes to <b>The Beyond</b>.</span></label><i class="w w-both">Together</i></li>
 </ul>
 </details>
 <details class="ph" id="p5"><summary><span class="t">5 · Late game</span><span class="s">rare metals and bosses</span><span class="cnt" data-cnt></span></summary>
@@ -215,14 +233,14 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 <li class="it" data-who="kimi" data-ph="5 · Late game"><label><input type="checkbox" data-id="checklist-fd8ddb6"><span class="tx">Upgrade picks one tier at a time: <b>Allthemodium pickaxe</b> → mine <b>Vibranium</b> (rare in the Nether, common in The Other; its smithing template is from <b>suspicious soul sand in Bastions</b>) → <b>Vibranium pickaxe</b> → mine <b>Unobtainium</b> in the End highlands → their alloys.</span></label><i class="w w-kimi">Kimi</i></li>
 <li class="it" data-who="lumi" data-ph="5 · Late game"><label><input type="checkbox" data-id="checklist-d555b972"><span class="tx">Allthemodium, Vibranium, Unobtainium <b>seeds and bees</b> so they become renewable.</span></label><i class="w w-lumi">Lumi</i></li>
 <li class="it" data-who="kimi" data-ph="5 · Late game"><label><input type="checkbox" data-id="checklist-159e6a06"><span class="tx">Scale up Hostile Neural Networks; automate the <b>Wither</b> (summon it, or its model) for Nether Stars.</span></label><i class="w w-kimi">Kimi</i></li>
-<li class="it" data-who="both" data-ph="5 · Late game"><label><input type="checkbox" data-id="checklist-3f38385e"><span class="tx"><b>Apotheosis</b> gear and enchanting; Iron's Spells bosses (towers, Evoker fort, later the Dead King: no Bad Omen or Trial Omen).</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="5 · Late game"><label><input type="checkbox" data-id="checklist-3f38385e"><span class="tx"><b>Apotheosis</b> gear and enchanting; Iron's Spells bosses (towers, Evoker fort, later the Dead King: no Bad Omen or Trial Omen).</span></label><i class="w w-both">Together</i></li>
 <li class="it" data-who="kimi" data-ph="5 · Late game"><label><input type="checkbox" data-id="checklist-1b903dcc"><span class="tx"><b>Mekanism reactors</b> and <b>Draconic Evolution</b> for big power and endgame gear.</span></label><i class="w w-kimi">Kimi</i></li>
 <li class="it" data-who="kimi" data-ph="5 · Late game"><label><input type="checkbox" data-id="checklist-87f3b258"><span class="tx"><b>Nether Star automation</b> at scale: the Star needs about <b>98,000 Nether Stars</b> (15 triple-compressed blocks).</span></label><i class="w w-kimi">Kimi</i></li>
 </ul>
 </details>
 <details class="ph" id="p6"><summary><span class="t">6 · Endgame</span><span class="s">the ATM Star</span><span class="cnt" data-cnt></span></summary>
 <ul class="its">
-<li class="it" data-who="both" data-ph="6 · Endgame"><label><input type="checkbox" data-id="checklist-2b55577c"><span class="tx">Open the <b>ATM Star</b> chapter and work its branches in parallel.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="6 · Endgame"><label><input type="checkbox" data-id="checklist-2b55577c"><span class="tx">Open the <b>ATM Star</b> chapter and work its branches in parallel.</span></label><i class="w w-both">Together</i></li>
 <li class="it" data-who="kimi" data-ph="6 · Endgame"><label><input type="checkbox" data-id="checklist-71b76479"><span class="tx"><b>28 Unobtainium–Allthemodium alloy blocks</b>, <b>15 triple-compressed Nether Star blocks</b> (the quest text may say 17; the pack's recipe says 15), <b>2 Awakened Unobtainium–Vibranium alloy blocks</b>, <b>Creative Essence</b>, the <b>Patrick Star</b> and <b>eight special parts</b> (the chapter lists each one).</span></label><i class="w w-kimi">Kimi</i></li>
 <li class="it" data-who="lumi" data-ph="6 · Endgame"><label><input type="checkbox" data-id="checklist-a7ec29eb"><span class="tx">Mystical Agriculture's <b>Awakened Supremium</b> and Insanium items for the Star.</span></label><i class="w w-lumi">Lumi</i></li>
 <li class="it" data-who="kimi" data-ph="6 · Endgame"><label><input type="checkbox" data-id="checklist-50d4d988"><span class="tx">Build the <b>Runic Star Altar</b> first (Modern Industrialization multiblock, 15×8×15, built with the MI wrench, about 2,048 EU/t of power) — some parts are crafted on it — then craft the <b>ATM Star</b>. You've beaten the pack.</span></label><i class="w w-kimi">Kimi</i></li>
@@ -231,43 +249,45 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 <details class="ph" id="p7"><summary><span class="t">Staying alive</span><span class="s">alongside every phase</span><span class="cnt" data-cnt></span></summary>
 <h4 class="gh">From day 1</h4>
 <ul class="its">
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-4c9a914f"><span class="tx">Eat a new food whenever you can: only foods worth <b>4+ drumsticks</b> count. +3 hearts at 25, 50, 75, 100… different foods (up to +30).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-9baf5d65"><span class="tx">Keep every <b>mini heart</b> mobs drop (bosses drop mini hearts too, not finished canisters). Make a <b>Heart Amulet</b> and red <b>Heart Canisters</b>.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-474ccf17"><span class="tx">Get the <b>Everlasting Beef</b> if a cow drops it; cook it into the <b>Eternal Steak</b> (endless food).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-703c7cf6"><span class="tx">Wear any <b>Crystal Heart</b> (bonus-health reserve), <b>Cross Necklace</b>, <b>Obsidian Skull</b> you find in chests or Mimics.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-4c9a914f"><span class="tx">Eat a new food whenever you can: only foods worth <b>4+ drumsticks</b> count. +3 hearts at 25, 50, 75, 100… different foods (up to +30).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-9baf5d65"><span class="tx">Keep every <b>mini heart</b> mobs drop (bosses drop mini hearts too, not finished canisters). Make a <b>Heart Amulet</b> and red <b>Heart Canisters</b>.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-474ccf17"><span class="tx">Get the <b>Everlasting Beef</b> if a cow drops it; cook it into the <b>Eternal Steak</b> (endless food).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-703c7cf6"><span class="tx">Wear any <b>Crystal Heart</b> (bonus-health reserve), <b>Cross Necklace</b>, <b>Obsidian Skull</b> you find in chests or Mimics.</span></label><i class="w w-both">Together</i></li>
 </ul>
 <h4 class="gh">Phase 2–3</h4>
 <ul class="its">
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-aeb974eb"><span class="tx"><b>Hold</b> a <b>Totem of Undying</b> in your offhand for dangerous fights; a shield otherwise.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-746f67dc"><span class="tx">Once you have a Nether Star (Wither): <b>Beacon</b> on a full 4-layer pyramid → Resistance + Regeneration at base.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-2e69cd2f"><span class="tx">Apotheosis: get to world tier <b>Frontier</b> (full affixed armor + a tool or weapon), start socketing gems.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-1721ffcc"><span class="tx">Iron's Spells: <b>Heal</b>, <b>Fortify</b>, <b>Evasion</b>, <b>Teleport</b> in your spell book.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-aeb974eb"><span class="tx"><b>Hold</b> a <b>Totem of Undying</b> in your offhand for dangerous fights; a shield otherwise.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-746f67dc"><span class="tx">Once you have a Nether Star (Wither): <b>Beacon</b> on a full 4-layer pyramid → Resistance + Regeneration at base.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-2e69cd2f"><span class="tx">Apotheosis: get to world tier <b>Frontier</b> (full affixed armor + a tool or weapon), start socketing gems.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-1721ffcc"><span class="tx">Iron's Spells: <b>Heal</b>, <b>Fortify</b>, <b>Evasion</b>, <b>Teleport</b> in your spell book.</span></label><i class="w w-both">Together</i></li>
 </ul>
 <h4 class="gh">Phase 4</h4>
 <ul class="its">
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-32983fd"><span class="tx"><b>Ghostly Mantle</b> (Nether chests), <b>Phoenix Down</b>, <b>Cursium Chestplate</b> (Cataclysm): your first death saves.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-a31bb139"><span class="tx">Yellow mini hearts from every boss → yellow canisters; <b>Ascent</b> then <b>Summit</b> world tier (kill an Invader, then the Wither).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-717a4a42"><span class="tx"><b>Infusion Pylon</b>: while a potion effect is on you, right-click with a Potion Filter to charge it (an hour of effect in total), then put it in the pylon. Resistance and Regeneration up to level IV.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-a740a205"><span class="tx">Refined Obsidian armor, then Allthemodium armor.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-32983fd"><span class="tx"><b>Ghostly Mantle</b> (Nether chests), <b>Phoenix Down</b>, <b>Cursium Chestplate</b> (Cataclysm): your first death saves.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-a31bb139"><span class="tx">Yellow mini hearts from every boss → yellow canisters; <b>Ascent</b> then <b>Summit</b> world tier (kill an Invader, then the Wither).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-717a4a42"><span class="tx"><b>Infusion Pylon</b>: while a potion effect is on you, right-click with a Potion Filter to charge it (an hour of effect in total), then put it in the pylon. Resistance and Regeneration up to level IV.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-a740a205"><span class="tx">Refined Obsidian armor, then Allthemodium armor.</span></label><i class="w w-both">Together</i></li>
 </ul>
 <h4 class="gh">Phase 5</h4>
 <ul class="its">
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-7a8fdd8d"><span class="tx">Green mini hearts (Ender Dragon) and blue (Warden) → green and blue canisters. <b>Soul Amulet</b>, loaded with Soul Heart Canisters (each one saves you once).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-4e8fafd5"><span class="tx">Vibranium → <b>Unobtainium armor</b>. <b>Pinnacle</b> world tier, Mythic gear, best gems (Brawler's shield, Tyrannical boots, Guardian/Samurai weapon).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-c5f6bc8"><span class="tx">Draconic <b>Wyvern → Draconic chestpiece</b> with shield and Undying modules.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-7a8fdd8d"><span class="tx">Green mini hearts (Ender Dragon) and blue (Warden) → green and blue canisters. <b>Soul Amulet</b>, loaded with Soul Heart Canisters (each one saves you once).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-4e8fafd5"><span class="tx">Vibranium → <b>Unobtainium armor</b>. <b>Pinnacle</b> world tier, Mythic gear, best gems (Brawler's shield, Tyrannical boots, Guardian/Samurai weapon).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-c5f6bc8"><span class="tx">Draconic <b>Wyvern → Draconic chestpiece</b> with shield and Undying modules.</span></label><i class="w w-both">Together</i></li>
 </ul>
 <h4 class="gh">Phase 6</h4>
 <ul class="its">
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-120af9a8"><span class="tx"><b>MekaSuit</b> (each piece from Unobtainium armor + antimatter) with energy modules, Purification, flight, and wireless charging.</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-33f6807c"><span class="tx"><b>Chaotic chestpiece</b> with Chaotic Undying modules (in the Curios body slot, so you keep the MekaSuit chestplate).</span></label><i class="w w-both">Both</i></li>
-<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-309a97e1"><span class="tx">500 different foods, 10 canisters of every colour: about <b>80 hearts</b> plus the Crystal Heart and gems.</span></label><i class="w w-both">Both</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-120af9a8"><span class="tx"><b>MekaSuit</b> (each piece from Unobtainium armor + antimatter) with energy modules, Purification, flight, and wireless charging.</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-33f6807c"><span class="tx"><b>Chaotic chestpiece</b> with Chaotic Undying modules (in the Curios body slot, so you keep the MekaSuit chestplate).</span></label><i class="w w-both">Together</i></li>
+<li class="it" data-who="both" data-ph="Staying alive"><label><input type="checkbox" data-id="checklist-309a97e1"><span class="tx">500 different foods, 10 canisters of every colour: about <b>80 hearts</b> plus the Crystal Heart and gems.</span></label><i class="w w-both">Together</i></li>
 </ul>
 </details>
-  <p class="small" style="margin:18px 2px 0">To see each other's steps, pick <b>Both</b> at the top. <button class="btn" id="copycode" style="margin-left:8px">Copy my ticks</button> <button class="btn" id="pastecode">Add ticks from a code</button> <button class="btn" id="reset">Reset all ticks</button></p>
+  <p class="small" style="margin:18px 2px 8px">To see each other's steps, pick <b>Both</b> at the top.</p>
+  <details><summary>Manage progress</summary><div class="gb"><p class="small">Ticks are shared through your private link. Without it, you can pass them on by hand.</p><div class="row"><button class="btn" id="copycode">Copy all progress</button><button class="btn" id="pastecode">Add progress from a code</button><span class="sp"></span><button class="btn" id="reset">Reset all ticks</button></div></div></details>
 </section>
 <section id="guides">
-  <h2>Guides</h2><p class="lead">How each system works. Open only what you need.</p>
-  <div class="jump"><a class="btn" href="#g-tech">Machines</a><a class="btn" href="#g-home">Base and magic</a><a class="btn" href="#g-alive">Staying alive</a><a class="btn" href="#g-gear">Weapons</a><a class="btn" href="#g-keys">Keys</a></div>
+  <h2>Guides</h2><p class="lead">How each system works. Pick a topic.</p>
+  <div class="doors" id="doors"><a class="door" data-who="kimi" href="#g-tech"><b>Machines</b><span>Power, Mekanism, AE2 storage</span></a><a class="door" data-who="lumi" href="#g-home"><b>Base and magic</b><span>Building, food, crops, bees, spells</span></a><a class="door" href="#g-alive"><b>Staying alive</b><span>Hearts, death saves, armor</span></a><a class="door" href="#g-gear"><b>Weapons and tools</b><span>Best gear for each stage</span></a><a class="door" href="#g-keys"><b>Keys</b><span>Both players' key lists</span></a></div>
+  <a class="btn hide" id="alltopics" href="#guides">← All topics</a>
   <div class="grps"><div class="grp" data-who="kimi" id="g-tech"><h3>Power, machines, storage</h3><p class="note">Kimi's side, written to Kimi. In the order table, A3 means section A, step 3.</p>
 <details class="g" id="g-tech-0"><summary>The order to build things</summary><div class="gb"><div class="tw"><table><tr><th>Stage</th><th>Build</th><th>Done when</th></tr>
 <tr><td>1. First mining trip</td><td>A1–A2, B1–B5</td><td>You can make steel and circuits</td></tr>
@@ -344,7 +364,7 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 </div>
 <div class="grp" data-who="lumi" id="g-home"><h3>Base, food, farming, bees, magic</h3><p class="note">Lumi's side, written to Lumi. In the order table, C5 means section C, step 5.</p>
 <details class="g" id="g-home-0"><summary>The order to do things</summary><div class="gb"><div class="tw"><table><tr><th>When</th><th>You</th><th>What it gives Kimi</th></tr>
-<tr><td>First evening</td><td>Cottage by the cherry grove (A1–A4), first crops (B1–B2), collect honey (D1–D2)</td><td>Food and a home</td></tr>
+<tr><td>First evening</td><td>Starter house at the base (A1–A4), first crops (B1–B2), collect honey (D1–D2)</td><td>Food and a home</td></tr>
 <tr><td>Next session</td><td>Kitchen (B3–B8), Inferium seeds (C1–C4), Ars Nouveau spell book (E1–E2)</td><td>A Sink = infinite water for his pipes</td></tr>
 <tr><td>After first diamonds</td><td>Infusion Crystal and Altar (C5–C9), Source Gems and Scribe's Table (E3–E5)</td><td>Renewable iron, copper, coal, redstone</td></tr>
 <tr><td>After the Nether</td><td>Quartz nest, breeding iron/redstone bees (D6–D11)</td><td>More metals</td></tr>
@@ -422,7 +442,7 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 </ol></div></details>
 <details class="g" id="g-home-5"><summary>E. Magic 1: Ars Nouveau (handy everyday spells)</summary><div class="gb"><ol>
 <li><b>Find Archwood</b> (very colourful trees); take logs and saplings home. The Imbuement Chamber, Scribe's Table and Source Jar are made from Archwood.</li>
-<li><b>Novice Spell Book</b> (a book + iron sword, pickaxe, axe and shovel). Open spell creation (default key <b>C</b>, check Options → Controls → Key Binds; don't copy Kimi's keys, his are different) and make <b>Projectile + Break</b> (mine from a distance).</li>
+<li><b>Novice Spell Book</b> (a book + iron sword, pickaxe, axe and shovel). Open spell creation (<b>Alt+C</b> with the shared key layout, <b>C</b> on the pack's default keys) and make <b>Projectile + Break</b> (mine from a distance).</li>
 <li><b>Imbuement Chamber:</b> put in lapis or amethyst shards; they slowly become <b>Source Gems</b>. It makes a little Source by itself; a Source Jar next to it (step 6) speeds it up.</li>
 <li><b>Scribe's Table:</b> right-click it with your spell book, pick a glyph, then right-click the table with the items it asks for; use the glyph you get to learn it. Tier 1 glyphs also cost 3 levels (Tier 2: 5 levels, Tier 3: 10).</li>
 <li><b>Learn Harvest</b> and make <b>Touch + Harvest</b> for crops.</li>
@@ -638,14 +658,14 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 </table></div></div></details>
 </div>
 <div class="grp" data-who="both" id="g-keys"><h3>Keys</h3>
-<details class="g" id="g-keys-0"><summary>Lumi's keys</summary><div class="gb"><p>Lumi uses the same easy keys as Kimi for everything in the pack. Only moving differs: her sneak and sprint are the standard ones.</p>
+<details class="g" id="g-keys-0"><summary>Lumi's keys (full layout)</summary><div class="gb"><p>These are Lumi's keys <b>after the keys file Kimi sent is applied with the full layout (option B)</b>. With option A only vein mining moved to Caps Lock and the rest are the pack's standard keys. Moving stays standard either way: Shift sneaks, Ctrl sprints.</p>
 <div class="tw"><table><tr><th>Key</th><th>Does</th></tr>
 <tr><td>WASD, Space</td><td>Move, jump</td></tr>
 <tr><td>Left Shift / Left Ctrl</td><td>Sneak / sprint</td></tr>
 <tr><td>E</td><td>Inventory</td></tr>
 <tr><td>F5 / F3</td><td>Camera view / show your coordinates</td></tr>
 <tr><td>Caps Lock (hold)</td><td>FTB Ultimine: mine a whole vein or tree; [ and ] change the shape</td></tr>
-<tr><td>;</td><td>Quest book</td></tr>
+<tr><td>;</td><td>Quest book (or the book icon at the top left of the inventory)</td></tr>
 <tr><td>B</td><td>Open backpack</td></tr>
 <tr><td>G</td><td>Curios (rings, belts, charms)</td></tr>
 <tr><td>H</td><td>Magnet on/off</td></tr>
@@ -658,9 +678,9 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 <tr><td>Alt+C / Alt+X</td><td>Ars Nouveau spell book / spell selection</td></tr>
 <tr><td>V / Alt+V</td><td>Iron Jetpack on-off / hover</td></tr>
 <tr><td>Y / U</td><td>Building Gadgets settings / undo</td></tr>
-<tr><td>Alt+K</td><td>Shaders on/off</td></tr>
+<tr><td>Alt+K / Alt+O</td><td>Shaders on/off / pick a shader pack</td></tr>
 </table></div>
-<p>In menus: hover an item and press <b>R</b> for its recipe, <b>U</b> for what it's used in. If a key does nothing, the keys were reset (a modpack repair does that): check Options → Controls → Key Binds.</p></div></details>
+<p>In menus: hover an item and press <b>R</b> for its recipe, <b>U</b> for what it's used in. If a key does nothing, check Options → Controls → Key Binds: she may have kept some of her own keys, or a modpack repair reset them (a modpack repair does that): check Options → Controls → Key Binds.</p></div></details>
 <details class="g" id="g-keys-1"><summary>Kimi's keys (for a small keyboard)</summary><div class="gb"><h4>Normal Minecraft</h4>
 <div class="tw"><table><tr><th>Key</th><th>Does</th></tr>
 <tr><td>WASD, Space</td><td>Move, jump</td></tr>
@@ -729,32 +749,18 @@ body.searching main>section{display:none}body.searching #plan,body.searching #gu
 </section>
 <section id="world">
   <h2>Our world</h2>
-  <p>Fresh world since 17 Dec 2026, on pack version <b>8.7</b>. You both start near <b>x 0, z 16</b>. Places below come from tests of this seed; nobody has walked to them yet, so treat them as targets to scout.</p>
-<div class="tw"><table><tr><th>Place</th><th>Where</th><th>From spawn</th></tr>
-<tr><td>Suggested base area (snowy peaks, cherry trees, a bay). Not final</td><td>around x 106, z 58</td><td>114 blocks</td></tr>
-<tr><td>Deep Dark: Allthemodium ore. Deep underground, sneak and stay quiet</td><td>around x 32, z 48</td><td>45 blocks sideways, then far down</td></tr>
-<tr><td>AE2 meteorite: storage parts</td><td>x 160, z 192</td><td>237 blocks</td></tr>
-<tr><td>Trial Chambers</td><td>x 336, z 96</td><td>345 blocks</td></tr>
-<tr><td>Ancient City: the Warden, go together</td><td>x -288, z -288</td><td>418 blocks</td></tr>
-<tr><td>Village</td><td>x -512, z 0</td><td>512 blocks</td></tr>
-<tr><td>Woodland Mansion: totems</td><td>x -912, z 192</td><td>928 blocks</td></tr>
-<tr><td>Ocean Monument</td><td>x 1216, z -592</td><td>1359 blocks</td></tr>
-<tr><td>Stronghold: End portal</td><td>x 1440, z -1216</td><td>1895 blocks</td></tr>
-<tr><td>Nether Fortress: blaze rods</td><td>Nether x 144, z 128</td><td>191 blocks from Nether 0, 0</td></tr>
-<tr><td>Bastion: Netherite template</td><td>Nether x 336, z 240</td><td>411 blocks from Nether 0, 0</td></tr>
-</table></div>
-<p>Press <b>F3</b> to see where you are. With admin rights, <code>/locate structure</code> or <code>/locate biome minecraft:deep_dark</code> confirms a place.</p>
-  <h3>How the server behaves</h3><ul>
+  <p class="lead">Fresh world since 17 Dec 2026, pack version <b>8.7</b>. Press <b>F3</b> (Fn+3 on a small keyboard) to see where you are, <b>Shift+J</b> to drop a waypoint. Places come from tests of this seed; nobody has walked to them yet.</p><h3>Overworld</h3><div class="places"><div class="pl"><div><b>World spawn</b><span class="small"> · where new players appear</span></div><div class="xy">x 0, z 16</div><div class="small"></div></div><div class="pl"><div><b>Suggested base area</b><span class="small"> · snowy peaks, cherry trees, a bay. Not final</span></div><div class="xy">x 106, z 58</div><div class="small">114 blocks</div></div><div class="pl"><div><b>Deep Dark</b><span class="small"> · Allthemodium ore. Deep underground: sneak, stay quiet</span></div><div class="xy">x 32, z 48</div><div class="small">45 sideways, then far down</div></div><div class="pl"><div><b>AE2 meteorite</b><span class="small"> · storage parts</span></div><div class="xy">x 160, z 192</div><div class="small">237 blocks</div></div><div class="pl"><div><b>Trial Chambers</b></div><div class="xy">x 336, z 96</div><div class="small">345 blocks</div></div><div class="pl"><div><b>Ancient City</b><span class="small"> · the Warden: go together</span></div><div class="xy">x -288, z -288</div><div class="small">418 blocks</div></div><div class="pl"><div><b>Village</b></div><div class="xy">x -512, z 0</div><div class="small">512 blocks</div></div><div class="pl"><div><b>Woodland Mansion</b><span class="small"> · totems</span></div><div class="xy">x -912, z 192</div><div class="small">928 blocks</div></div><div class="pl"><div><b>Ocean Monument</b></div><div class="xy">x 1216, z -592</div><div class="small">1359 blocks</div></div><div class="pl"><div><b>Stronghold</b><span class="small"> · End portal</span></div><div class="xy">x 1440, z -1216</div><div class="small">1895 blocks</div></div></div><h3>Nether</h3><div class="places"><div class="pl"><div><b>Nether Fortress</b><span class="small"> · blaze rods</span></div><div class="xy">x 144, z 128</div><div class="small">191 from Nether 0, 0</div></div><div class="pl"><div><b>Bastion</b><span class="small"> · Netherite template</span></div><div class="xy">x 336, z 240</div><div class="small">411 from Nether 0, 0</div></div></div><p class="small">With admin rights, <code>/locate structure</code> or <code>/locate biome minecraft:deep_dark</code> confirms a place.</p>
+  <details><summary>How the server behaves</summary><div class="gb"><ul>
 <li>The server <b>sleeps when nobody is on</b>. The first join wakes it and may show an error ("not running NeoForge" or a mod list). Wait about 2 minutes, press Refresh, join again.</li>
 <li>It shuts down by itself a few minutes after the last player leaves. <b>Nothing runs while it sleeps</b>: farms, machines and crops only work while someone is online.</li>
 <li>Claim your base with <b>M</b>. Chunks set to stay loaded keep working while you're elsewhere in the world, as long as someone is online.</li>
 <li>Stay on pack version <b>8.7</b> until Kimi says the server changed. A different version cannot join.</li>
 <li>The address isn't on this page because the page is public. Ask Kimi.</li>
-</ul>
+</ul></div></details>
   <details><summary>The seed, and two more for singleplayer</summary><div class="gb"><p>World seed: <code>4459605219549419</code>. It was the steadiest of 46 seeds tested in this exact pack: a Deep Dark almost under spawn, a meteorite 237 blocks away and a Fortress 191 Nether blocks from spawn. It is the best of those tested, not the best that exists.</p>
 <p>Two others that scored about the same, for a singleplayer world (Create New World → World tab → Seed): <code>6942710633571786</code> (Deep Dark under spawn, Ancient City 310 blocks, but the Mansion is 3,542 away) and <code>3693527814683183420</code> (meteorite 65 blocks, Trial Chambers 147, Fortress 481 Nether blocks).</p></div></details>
 </section>
-</main><script>
+</main><div class="toast" id="toast" role="status"><span>Ticked.</span><button class="btn" id="undo">Undo</button></div><script>
 const KEY='atm10solo:';
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -766,7 +772,8 @@ const mine=li=>who==='all'||!who||li.dataset.who==='both'||li.dataset.who===who;
 const ticked=li=>$('input',li).checked;
 function setBox(id,on){LS.set(KEY+id,on?'1':'0');$$('input[data-id="'+id+'"]').forEach(b=>b.checked=on)}
 $$('#plan input[data-id]').forEach(b=>{b.checked=LS.get(KEY+b.dataset.id)==='1'});
-document.addEventListener('change',e=>{const b=e.target;if(b.matches&&b.matches('input[data-id]')){const inNext=!!b.closest('#next');setBox(b.dataset.id,b.checked);push(b.dataset.id,b.checked);refresh();if(inNext){const f=$('#next input');if(f)f.focus()}}});
+document.addEventListener('change',e=>{const b=e.target;if(b.matches&&b.matches('input[data-id]')){const inNext=!!b.closest('#home');setBox(b.dataset.id,b.checked);push(b.dataset.id,b.checked);toast(b.dataset.id,b.checked);refresh();if(inNext){const f=$('#next input');if(f)f.focus()}}});
+let undoT;function toast(id,on){const t=$('#toast');$('span',t).textContent=on?'Ticked.':'Unticked.';t.dataset.id=id;t.dataset.on=on?'1':'0';t.classList.add('show');clearTimeout(undoT);undoT=setTimeout(()=>t.classList.remove('show'),6000)}
 function refresh(){
   B.dataset.who=who||'all';
   $$('.who button').forEach(b=>{const on=b.dataset.w===who;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -780,35 +787,42 @@ function refresh(){
   const todo=items.filter(li=>mine(li)&&!ticked(li)),alive=li=>li.dataset.ph.startsWith('Staying'),main=todo.filter(li=>!alive(li));
   let next=main.length&&main[0].dataset.ph.startsWith('New world')?main.slice(0,5):main.slice(0,4).concat(todo.filter(alive).slice(0,1));
   todo.forEach(li=>{if(next.length<5&&!next.includes(li))next.push(li)});
-  const ul=$('#next');ul.innerHTML='';const head=next.length?next[0].dataset.ph:'';$('#nexthead').textContent=head;
-  next.forEach(li=>{const n=li.cloneNode(true);n.classList.remove('nohit');if(li.dataset.ph!==head){const tag=document.createElement('span');tag.className='small';tag.textContent=li.dataset.ph;n.querySelector('.tx').append(document.createElement('br'),tag)}ul.append(n)});
+  const ul=$('#next'),more=$('#more');ul.innerHTML='';more.innerHTML='';const head=next.length?next[0].dataset.ph:'';$('#nexthead').textContent=head;
+  next.forEach((li,i)=>{const n=li.cloneNode(true);n.classList.remove('nohit');if(li.dataset.ph!==head){const tag=document.createElement('span');tag.className='small';tag.textContent=li.dataset.ph;n.querySelector('.tx').append(document.createElement('br'),tag)}(i?more:ul).append(n)});
+  $('#morewrap').classList.toggle('hide',next.length<2);$('#morecount').textContent=next.length-1;
   $('#nextnone').classList.toggle('hide',next.length>0);
   $$('[data-for]').forEach(e=>e.classList.toggle('hide',!(who==='all'||!who||e.dataset.for===who)));
-  $('#hi').textContent=who==='lumi'?'Hi Lumi':who==='kimi'?'Hi Kimi':'Hi both';
+  $('#hi').textContent=who==='lumi'?"Lumi's next step":who==='kimi'?"Kimi's next step":'Next steps';
 }
-function openCurrent(){const ds=$$('#plan details.ph');ds.forEach(d=>d.open=false);const cur=ds.find(d=>$$('li.it',d).some(li=>mine(li)&&!ticked(li)));if(cur)cur.open=true}
+function openCurrent(){const ds=$$('#plan details.ph');ds.forEach(d=>d.open=false);const cur=ds.find(d=>$$('li.it',d).some(li=>mine(li)&&!ticked(li)));if(cur)cur.open=true;return cur}
+function jumpNext(){openCurrent();const li=items.find(li=>mine(li)&&!ticked(li));if(li){li.scrollIntoView({block:'center'});li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1200)}}
+function showGroup(id){$$('.grp').forEach(g=>g.classList.toggle('off',!id||g.id!==id));$('#doors').classList.toggle('hide',!!id);$('#alltopics').classList.toggle('hide',!id)}
 function search(){const v=q.value.trim().toLowerCase();$$('.nohit').forEach(e=>e.classList.remove('nohit'));$('#nores').classList.add('hide');
   if(!v){if(searching()){B.classList.remove('searching');$$('details.g').forEach(d=>d.open=false);refresh();openCurrent()}return}
   B.classList.add('searching');let any=false;
   $$('#plan details.ph').forEach(d=>{let hit=false;$$('li.it',d).forEach(li=>{const h=li.textContent.toLowerCase().includes(v);li.classList.toggle('nohit',!h);hit=hit||h});d.classList.toggle('nohit',!hit);d.open=hit;any=any||hit});
-  $$('details.g').forEach(d=>{const h=d.textContent.toLowerCase().includes(v);d.classList.toggle('nohit',!h);d.open=h;any=any||h});
+  const gh=$$('details.g').filter(d=>d.textContent.toLowerCase().includes(v));$$('details.g').forEach(d=>{const h=gh.includes(d);d.classList.toggle('nohit',!h);d.open=h&&gh.length===1});any=any||gh.length>0;
   $$('.grp').forEach(g=>g.classList.toggle('nohit',!$$('details.g:not(.nohit)',g).length));
   refresh();$('#nores').classList.toggle('hide',any)}
 q.addEventListener('input',search);
 $$('[data-w]').forEach(b=>b.addEventListener('click',()=>{who=b.dataset.w;LS.set('atm10:who',who);refresh();if(!searching())openCurrent()}));
 function show(id){B.dataset.tab=id;$$('main>section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function route(){const h=(location.hash||'#now').slice(1);const el=document.getElementById(h);const sec=el?(el.tagName==='SECTION'?el:el.closest('section')):$('#now');show(sec?sec.id:'now');
-  if(el&&el.tagName!=='SECTION'){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}else{if(sec&&sec.id==='plan'&&!searching())openCurrent();window.scrollTo(0,0)}}
+  if(sec&&sec.id==='guides'){const g=el&&el.closest('.grp');showGroup(g?g.id:'')}
+  if(el&&el.tagName!=='SECTION'){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}else if(sec&&sec.id==='plan'&&!searching()){const cur=openCurrent();if(cur&&cur!==$('#plan details.ph'))cur.scrollIntoView();else window.scrollTo(0,0)}else window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(q.value&&!['#plan','#guides'].includes(location.hash)){q.value='';search()}route()});
 $$('nav a').forEach(a=>a.addEventListener('click',()=>{if(q.value){q.value='';search()}}));
+$('#undo').addEventListener('click',()=>{const t=$('#toast');const id=t.dataset.id,on=t.dataset.on!=='1';setBox(id,on);push(id,on);refresh();t.classList.remove('show')});
+$('#jump').addEventListener('click',jumpNext);
+if(!LS.get('atm10:seen:newworld')){$('#banner').classList.remove('hide')}$('#bannerx').addEventListener('click',()=>{LS.set('atm10:seen:newworld','1');$('#banner').classList.add('hide')});
 $('#reset').addEventListener('click',()=>{if(confirm('Untick every box for both players? With sync on, this clears the ticks for both of you everywhere.')){$$('#plan input[data-id]').forEach(b=>{if(b.checked)push(b.dataset.id,false);setBox(b.dataset.id,false)});refresh();openCurrent()}});
 
 const SYNC_DB='https://together-a6289-default-rtdb.firebaseio.com';
 const RX=/^[A-Za-z0-9_-]{20,64}$/;const qr=P.get('room');let badLink=false;if(qr&&RX.test(qr))LS.set('atm10:room',qr);else if(qr)badLink=true;let room=LS.get('atm10:room')||'';
-const syncOn=!!SYNC_DB&&RX.test(room);
+const syncOn=!!SYNC_DB&&!badLink&&RX.test(room);
 const PK='atm10sync:pending:'+room;let pending={};try{pending=JSON.parse(LS.get(PK)||'{}')}catch(e){}
 const savePending=()=>LS.set(PK,JSON.stringify(pending));
-function status(t,ok){const e=$('#sync');if(e){e.textContent=t;e.classList.toggle('ok',!!ok)}}
+function status(t,ok){$$('[data-sync]').forEach(e=>{e.textContent=t;e.classList.toggle('ok',!!ok)})}
 function hhmm(){return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 function push(id,on){if(!syncOn)return;pending[id]=on;savePending();sync()}
 let busy=false,again=false;
@@ -819,16 +833,16 @@ async function sync(){if(!syncOn)return;if(busy){again=true;return}busy=true;
     const r=await fetch(SYNC_DB+'/'+room+'.json',{cache:'no-store'});if(!r.ok)throw new Error('read '+r.status);
     const s=(await r.json())||{};let changed=false;
     let up=false;$$('#plan input[data-id]').forEach(b=>{const id=b.dataset.id;let v;if(id in pending)v=pending[id];else if(s[id]===true||s[id]===false)v=s[id];else{v=b.checked;if(v){pending[id]=true;up=true}}if(b.checked!==v){setBox(id,v);changed=true}});
-    if(up){savePending();again=true}if(changed)refresh();status(Object.keys(pending).length?'Sending ticks…':'Synced between you · '+hhmm(),!Object.keys(pending).length)}
-  catch(e){status('Sync offline: your ticks are kept here and sent when it works again')}
+    if(up){savePending();again=true}if(changed)refresh();status(Object.keys(pending).length?'Saving…':'Shared · updated '+hhmm(),!Object.keys(pending).length)}
+  catch(e){status('Offline · your ticks are kept and sent later')}
   finally{busy=false;if(again){again=false;sync()}}}
 if(syncOn){const MK='atm10sync:merged:'+room;
   if(!LS.get(MK)){$$('#plan input[data-id]').forEach(b=>{if(b.checked&&!(b.dataset.id in pending))pending[b.dataset.id]=true});savePending();LS.set(MK,'1')}
   status('Connecting…');sync();setInterval(()=>{if(!document.hidden)sync()},15000);
   window.addEventListener('focus',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
-else status(badLink?'That shared link looks broken: ask Kimi for it again':SYNC_DB?'Saved in this browser only: open the shared link from Kimi to sync':'Saved in this browser only');
+else status(badLink?'Link looks broken: ask Kimi for it again':SYNC_DB?'Only on this device: open your private link to share':'Only on this device');
 $('#copycode').addEventListener('click',async()=>{const ids=$$('#plan input[data-id]').filter(b=>b.checked).map(b=>b.dataset.id);const code='ATM10:'+ids.join(',');
-  try{await navigator.clipboard.writeText(code);alert(ids.length+' ticks copied. Paste them to the other person.')}catch(e){prompt('Copy this code:',code)}});
+  try{await navigator.clipboard.writeText(code);alert(ids.length+' ticks copied (both players). Paste them to the other person.')}catch(e){prompt('Copy this code:',code)}});
 $('#pastecode').addEventListener('click',()=>{const c=(prompt('Paste a ticks code:')||'').trim();if(!c.startsWith('ATM10:'))return;let n=0;
   c.slice(6).split(',').forEach(id=>{const b=$('#plan input[data-id="'+CSS.escape(id)+'"]');if(b&&!b.checked){setBox(id,true);push(id,true);n++}});refresh();alert(n+' new ticks added.')});
 refresh();openCurrent();route();
