@@ -47,7 +47,7 @@ ul.sub{margin:4px 0 0;padding-left:18px;font-size:15px;color:var(--mut)}
 .w-kimi{color:var(--k);border-color:#2c4a2a}.w-lumi{color:var(--l);border-color:#56304a}
 body:not([data-who=all]) .w:not(.w-both){display:none}body.searching .w{display:inline-block}.w-both{color:#d9c38a;border-color:#4a4330}
 body[data-who=kimi]:not(.searching) li.it[data-who=lumi],body[data-who=lumi]:not(.searching) li.it[data-who=kimi]{display:none}
-h4.gh.empty,ul.its.empty{display:none}
+h4.gh.empty,ul.its.empty{display:none}body:not(.showdone):not(.searching) #plan li.it.isdone{display:none}
 details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:8px 0;overflow:hidden}
 summary{cursor:pointer;padding:13px 16px;list-style:none;display:flex;gap:10px;align-items:baseline;font-weight:600}
 summary::-webkit-details-marker{display:none}
@@ -142,7 +142,7 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 </ol>
 <p>Why this order: the Star needs about <b>98,000 Nether Stars</b>, <b>59,049 diamonds and 59,049 emeralds</b>, <b>531,441 netherrack</b>, about <b>60 Piglich Heart blocks</b> and <b>2.5 million Ars Source</b>. Nobody mines that by hand. Record runners get a quarry running in under 2 hours and farms by hour 3; we aim for the same order, at our own pace.</p></div></details>
     <details><summary>7 rules that save hours</summary><div class="gb"><ol><li>Machines before muscles: a quarry and farms beat hand-mining after the first evening.</li><li>Farms stop when nobody is online, and in unloaded chunks. Force-load farm chunks with <b>M</b> (sneak + click), in every dimension.</li><li>Allthemodium: netherite pickaxe, block by block, never with an empty hand.</li><li>Hammer every raw ore (2 dust each) until machines do it for you.</li><li>One storage system (AE2), and teach it every recipe you craft twice.</li><li>Start the slow lines early: Inferium, Source, the Wither line, diamond and emerald seeds.</li><li>Trust JEI over old tutorials (hover an item, press <b>R</b>).</li></ol></div></details>
-    <p class="small" id="verline">Page version <b id="ver" data-ver="1bbcab4e">1bbcab4e</b> (updated 20 Dec 17:26), shared room <b id="roomfp">none</b>. Compare both codes on your two screens: same codes, same page and same ticks.</p>
+    <p class="small" id="verline">Page version <b id="ver" data-ver="8490aada">8490aada</b> (updated 20 Dec 17:29), shared room <b id="roomfp">none</b>. Compare both codes on your two screens: same codes, same page and same ticks.</p>
     <p class="small">For All the Mods 10 version 8.8. The route follows the record ATM Star runs; recipes and numbers were checked against the pack's own 8.8 files on 19 Dec 2026. Things not tested in game say so. With the shared link, ticks sync between both of you.</p>
   </div>
 </section>
@@ -158,7 +158,7 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 <li><b>Quests:</b> about 4,800 in the book, for after the Star.</li>
 </ol>
 <p>Why this order: the Star needs about <b>98,000 Nether Stars</b>, <b>59,049 diamonds and 59,049 emeralds</b>, <b>531,441 netherrack</b>, about <b>60 Piglich Heart blocks</b> and <b>2.5 million Ars Source</b>. Nobody mines that by hand. Record runners get a quarry running in under 2 hours and farms by hour 3; we aim for the same order, at our own pace.</p></div></details>
-  <button class="btn pri" id="jump" style="margin:0 0 10px">Jump to my next step</button>
+  <div class="row" style="margin:0 0 10px"><button class="btn pri" id="jump">Jump to my next step</button><span class="sp"></span><label class="small"><input type="checkbox" id="showdone"> Show done steps</label></div>
   <details class="ph" id="p0"><summary><span class="t">New world: do this first</span><span class="s"></span><span class="cnt" data-cnt></span></summary>
 <ul class="its">
 <li class="it" data-who="kimi" data-ph="New world: do this first"><label><input type="checkbox" data-id="world-13c3b90e"><span class="tx">Type <code>/gamerule spawnRadius 0</code> so everyone appears on the same block.</span></label><i class="w w-kimi">Kimi</i></li>
@@ -1019,10 +1019,12 @@ function refresh(){
   $$('.who button').forEach(b=>{const on=b.dataset.w===who;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('#pickcard').classList.toggle('hide',!!who);$('#home').classList.toggle('hide',!who);
   let all=0,done=0;
+  B.classList.toggle('showdone',LS.get('atm10:showdone')==='1');{const sd=$('#showdone');if(sd)sd.checked=B.classList.contains('showdone')}
+  items.forEach(li=>li.classList.toggle('isdone',ticked(li)));
   $$('#plan details.ph').forEach(d=>{const m=$$('li.it',d).filter(mine);const dn=m.filter(ticked).length;all+=m.length;done+=dn;
     $('[data-cnt]',d).textContent=m.length?dn+'/'+m.length:'';d.classList.toggle('done',m.length>0&&dn===m.length);
-    d.classList.toggle('hide',!m.length&&!searching());
-    $$('ul.its',d).forEach(u=>{const vis=$$('li.it',u).some(li=>searching()?!li.classList.contains('nohit'):mine(li));u.classList.toggle('empty',!vis);const h=u.previousElementSibling;if(h&&h.matches('h4.gh'))h.classList.toggle('empty',!vis)})});
+    d.classList.toggle('hide',(!m.length||(dn===m.length&&!B.classList.contains('showdone')))&&!searching());
+    $$('ul.its',d).forEach(u=>{const vis=$$('li.it',u).some(li=>searching()?!li.classList.contains('nohit'):mine(li)&&(B.classList.contains('showdone')||!ticked(li)));u.classList.toggle('empty',!vis);const h=u.previousElementSibling;if(h&&h.matches('h4.gh'))h.classList.toggle('empty',!vis)})});
   $('#mybar').style.width=(all?100*done/all:0)+'%';$('#myp').textContent=done+'/'+all+(who==='all'?' steps done':' of your steps done');
   const todo=items.filter(li=>mine(li)&&!ticked(li)),alive=li=>li.dataset.ph.startsWith('Staying'),main=todo.filter(li=>!alive(li));
   let next;
@@ -1076,7 +1078,7 @@ function route(){const h=(location.hash||'#now').slice(1);const el=document.getE
 window.addEventListener('hashchange',()=>{if(q.value&&!['#plan','#guides'].includes(location.hash)){q.value='';search()}route()});
 $$('nav a').forEach(a=>a.addEventListener('click',()=>{if(q.value){q.value='';search()}}));
 $('#undo').addEventListener('click',()=>{const t=$('#toast');const id=t.dataset.id,on=t.dataset.on!=='1';setBox(id,on);push(id,on);refresh();t.classList.remove('show')});
-$('#jump').addEventListener('click',jumpNext);{const gn=$('#gathern');if(gn)gn.addEventListener('change',()=>gather())}
+$('#jump').addEventListener('click',jumpNext);{const sd=$('#showdone');if(sd)sd.addEventListener('change',e=>{LS.set('atm10:showdone',e.target.checked?'1':'0');refresh()})}{const gn=$('#gathern');if(gn)gn.addEventListener('change',()=>gather())}
 if(!LS.get('atm10:seen:pro')){$('#banner').classList.remove('hide')}$('#bannerx').addEventListener('click',()=>{LS.set('atm10:seen:pro','1');$('#banner').classList.add('hide')});
 $('#reset').addEventListener('click',()=>{if(confirm('Untick every box for both players? With sync on, this clears the ticks for both of you everywhere.')){$$('#plan input[data-id]').forEach(b=>{if(b.checked)push(b.dataset.id,false);setBox(b.dataset.id,false)});refresh();openCurrent()}});
 
