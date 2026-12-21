@@ -142,7 +142,7 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 </ol>
 <p>Why this order: the Star needs about <b>98,000 Nether Stars</b>, <b>59,049 diamonds and 59,049 emeralds</b>, <b>531,441 netherrack</b>, about <b>60 Piglich Heart blocks</b> and <b>2.5 million Ars Source</b>. Nobody mines that by hand. Record runners get a quarry running in under 2 hours and farms by hour 3; we aim for the same order, at our own pace.</p></div></details>
     <details><summary>7 rules that save hours</summary><div class="gb"><ol><li>Machines before muscles: a quarry and farms beat hand-mining after the first evening.</li><li>Farms stop when nobody is online, and in unloaded chunks. Force-load farm chunks with <b>M</b> (sneak + click), in every dimension.</li><li>Allthemodium: netherite pickaxe, block by block, never with an empty hand.</li><li>Hammer every raw ore (2 dust each) until machines do it for you.</li><li>One storage system (AE2), and teach it every recipe you craft twice.</li><li>Start the slow lines early: Inferium, Source, the Wither line, diamond and emerald seeds.</li><li>Trust JEI over old tutorials (hover an item, press <b>R</b>).</li></ol></div></details>
-    <p class="small" id="verline">Page version <b id="ver" data-ver="93583999">93583999</b> (updated 20 Dec 19:43), shared room <b id="roomfp">none</b>. Compare both codes on your two screens: same codes, same page and same ticks.</p>
+    <p class="small" id="verline">Page version <b id="ver" data-ver="5f989233">5f989233</b> (updated 20 Dec 19:58), shared room <b id="roomfp">none</b>. Compare both codes on your two screens: same codes, same page and same ticks.</p>
     <p class="small">For All the Mods 10 version 8.8. The route follows the record ATM Star runs; recipes and numbers were checked against the pack's own 8.8 files on 19 Dec 2026. Things not tested in game say so. With the shared link, ticks sync between both of you.</p>
   </div>
 </section>
@@ -465,7 +465,39 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 </ul>
 <li><b>Sky Stone:</b> mine about <b>8 Sky Stone</b> blocks (the dark meteorite stone) for the Controller later.</li>
 </ol></div></details>
-<details class="g" id="g-ae2-4"><summary>Step 3: Dust, silicon, glass</summary><div class="gb"><p><b>Certus Quartz Dust:</b></p>
+<details class="g" id="g-ae2-4"><summary>Not enough crystals? Make them grow faster</summary><div class="gb"><p>Do this before anything else if the meteorite gave you only a handful.</p>
+<p><b>1. A Growth Accelerator</b> (the AE2 guide calls it the first priority). About 90× faster growth from one accelerator.</p>
+<ul>
+<li>Recipe:</li>
+<ul>
+<li>Top row: iron, Fluix Glass Cable, iron</li>
+<li>Middle row: Quartz Glass, <b>Fluix Block</b>, Quartz Glass</li>
+<li>Bottom row: iron, Fluix Glass Cable, iron</li>
+</ul>
+<li><b>Fluix Block</b> = 4 Fluix Crystals in a 2×2.</li>
+<li>It needs power, but <b>no ME network</b>. Pipe FE from your Heat Generator into its <b>top or bottom</b> (the pink-marked faces), or put a <b>Wooden Crank</b> there and turn it by hand. Crank recipe: 3 copper across the top, 1 copper on the right of the middle row, 1 stick under it.</li>
+<li>Place it <b>touching the budding certus</b> and leave the budding block's other sides open: every covered side slows it down. One accelerator between two or three budding blocks is ideal.</li>
+<li>First Fluix: a few certus crystals become Charged Certus in the Charger; throw them in water with redstone and Nether Quartz (Step 5).</li>
+</ul>
+<p><b>2. Harvest right.</b></p>
+<ul>
+<li>Only break <b>fully grown clusters</b>: 4 crystals each, more with a <b>Fortune</b> pickaxe.</li>
+<li>A half-grown bud gives only 1 dust.</li>
+<li>Leave the purple budding blocks in place.</li>
+</ul>
+<p><b>3. Fix worn-out budding blocks.</b></p>
+<ul>
+<li>Non-flawless budding certus slowly wears out as it grows, ending as a plain Certus Quartz Block.</li>
+<li>To repair it, throw the block in water with a Charged Certus Quartz Crystal: it goes back one tier (Certus Quartz Block → Damaged → Chipped → Flawed).</li>
+<li>You can also make <b>new</b> budding blocks this way: a Certus Quartz Block (4 crystals in a 2×2) plus a Charged Certus in water gives a Damaged Budding block.</li>
+<li><b>Flawless</b> blocks never wear out, but can't be picked up (mining damages them even with Silk Touch). Grow them where they are.</li>
+</ul>
+<p><b>4. Lumi's Certus Quartz seeds</b> (endless, later).</p>
+<ul>
+<li>Mystical Agriculture: Prosperity Seed Base on the altar, 4 Tertium Essence and 4 Certus Quartz Blocks on the pedestals. This is the pack's own recipe (kubejs); check JEI in case it asks for a compressed block instead.</li>
+<li>Harvest: 8 Certus Quartz Essence in a ring = 6 crystals.</li>
+</ul></div></details>
+<details class="g" id="g-ae2-5"><summary>Step 3: Dust, silicon, glass</summary><div class="gb"><p><b>Certus Quartz Dust:</b></p>
 <ol>
 <li>Put a Certus Quartz Crystal in the Inscriber's <b>middle slot</b> with <b>no press</b>. It grinds 1 crystal into 1 dust.</li>
 <li>A Mekanism Crusher works too.</li>
@@ -479,7 +511,7 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 <li>Bottom row: dust, glass, dust</li>
 <li>Each craft: 5 certus dust, 4 glass.</li>
 </ul></div></details>
-<details class="g" id="g-ae2-5"><summary>Step 4: The circuits</summary><div class="gb"><p>The Inscriber has 3 slots: <b>top</b>, <b>middle</b>, <b>bottom</b>. Presses go in the top slot and stay there.</p>
+<details class="g" id="g-ae2-6"><summary>Step 4: The circuits</summary><div class="gb"><p>The Inscriber has 3 slots: <b>top</b>, <b>middle</b>, <b>bottom</b>. Presses go in the top slot and stay there.</p>
 <p><b>A. Printed circuits</b> (press in the top slot, material in the middle):</p>
 <ul>
 <li>Silicon Press + Silicon → <b>Printed Silicon</b>. Make <b>8</b>.</li>
@@ -501,14 +533,14 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 </ul>
 <p>That is 8 processors, which uses all 8 Printed Silicon.</p>
 <p>Tip: pipes can automate this later. For now, doing it by hand takes a few minutes.</p></div></details>
-<details class="g" id="g-ae2-6"><summary>Step 5: Fluix (the purple crystal)</summary><div class="gb"><ol>
+<details class="g" id="g-ae2-7"><summary>Step 5: Fluix (the purple crystal)</summary><div class="gb"><ol>
 <li>Charge Certus Quartz Crystals in the Charger: each becomes a <b>Charged Certus Quartz Crystal</b> (it sparkles).</li>
 <li>Stand at your water block. Throw in (press <b>Q</b> while holding the item, one at a time is fine) <b>1 Charged Certus + 1 redstone + 1 Nether Quartz</b>.</li>
 <li>After a moment they turn into <b>2 Fluix Crystals</b>.</li>
 <li>Do it <b>5 times</b> → 10 Fluix Crystals (5 charged certus, 5 redstone, 5 Nether Quartz).</li>
 <li>Grind <b>2</b> of them into <b>Fluix Dust</b> in the Inscriber (middle slot, no press). Keep the other 8.</li>
 </ol></div></details>
-<details class="g" id="g-ae2-7"><summary>Step 6: Cable</summary><div class="gb"><p><b>Quartz Fiber</b> (makes 3):</p>
+<details class="g" id="g-ae2-8"><summary>Step 6: Cable</summary><div class="gb"><p><b>Quartz Fiber</b> (makes 3):</p>
 <ul>
 <li>Top row: 3 glass</li>
 <li>Middle row: 3 certus dust</li>
@@ -516,7 +548,7 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 </ul>
 <p><b>Fluix ME Glass Cable</b> (makes 4): 1 Quartz Fiber + 2 Fluix Crystals, anywhere in the grid.</p>
 <p>Make <b>16 cables</b> (4 crafts: 4 fiber, 8 fluix). A craft of fiber makes 3, so craft fiber twice.</p></div></details>
-<details class="g" id="g-ae2-8"><summary>Step 7: The network parts</summary><div class="gb"><p><b>Energy Acceptor:</b></p>
+<details class="g" id="g-ae2-9"><summary>Step 7: The network parts</summary><div class="gb"><p><b>Energy Acceptor:</b></p>
 <ul>
 <li>Top row: iron, quartz glass, iron</li>
 <li>Middle row: quartz glass, copper, quartz glass</li>
@@ -550,7 +582,7 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 <li>Middle row: redstone, 1k Component, redstone</li>
 <li>Bottom row: iron, copper, iron</li>
 </ul></div></details>
-<details class="g" id="g-ae2-9"><summary>Step 8: Put it together</summary><div class="gb"><p>Lay it out like this, all touching, on the floor of your storage room:</p>
+<details class="g" id="g-ae2-10"><summary>Step 8: Put it together</summary><div class="gb"><p>Lay it out like this, all touching, on the floor of your storage room:</p>
 <ul>
 <li><b>Heat Generator</b> → pipe → <b>Energy Acceptor</b> → <b>cable</b> → <b>ME Drive</b></li>
 <li>From the same cable, a short branch for the terminal.</li>
@@ -573,14 +605,14 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 <li><b>Black:</b> no power or no channel.</li>
 </ul>
 <p>If the terminal is <b>dark</b>, the network has no power: check the pipe and the extract setting.</p></div></details>
-<details class="g" id="g-ae2-10"><summary>Using it every day</summary><div class="gb"><ul>
+<details class="g" id="g-ae2-11"><summary>Using it every day</summary><div class="gb"><ul>
 <li><b>Search:</b> type in the terminal's search bar. Put <b>@</b> in front to search by mod (for example @mekanism).</li>
 <li><b>Shift + click</b> an item in your inventory to store it. <b>Shift + click</b> an item in the terminal to take a full stack.</li>
 <li><b>Craft from storage:</b> the crafting grid at the bottom takes ingredients straight from the network. Shift-click the result to craft many.</li>
 <li><b>JEI + terminal:</b> in JEI, click the <b>+</b> next to a recipe to fill the crafting grid from storage automatically.</li>
 <li><b>What goes in:</b> everything you keep. Leave out what you throw away anyway (dirt, cobble overflow): a 1k cell fills up on types fast.</li>
 </ul></div></details>
-<details class="g" id="g-ae2-11"><summary>Mistakes that break it</summary><div class="gb"><ul>
+<details class="g" id="g-ae2-12"><summary>Mistakes that break it</summary><div class="gb"><ul>
 <li><b>Terminal dark or "no power":</b> the Energy Acceptor isn't getting FE. Check the pipe and set it to extract.</li>
 <li><b>"Channel" errors (devices flicker or say no channel):</b> without a Controller the whole network gets <b>8 channels</b>. Drive, terminal and every bus or interface use 1 each. Cables, the Acceptor and Energy Cells use none. Over 8 → build the Controller (next section).</li>
 <li><b>Two networks touching each other:</b> if two AE2 setups touch, they merge into one. Cables dyed different colours stay separate, but plain (undyed) Fluix cable connects to every colour, and machines placed side by side can join networks too.</li>
@@ -588,7 +620,7 @@ select{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border
 <li><b>Silicon made from the crystal:</b> it has to be certus <b>dust</b>, then smelted.</li>
 <li><b>Fluix not forming:</b> the items have to land in a <b>water source</b> block (not flowing water), all three at once.</li>
 </ul></div></details>
-<details class="g" id="g-ae2-12"><summary>Next upgrades, in this order</summary><div class="gb"><ol>
+<details class="g" id="g-ae2-13"><summary>Next upgrades, in this order</summary><div class="gb"><ol>
 <li><b>More space:</b> <b>4k cells</b>.</li>
 <ul>
 <li>The 4k component recipe: Top row redstone, Calculation Processor, redstone. Middle row 1k Component, quartz glass, 1k Component. Bottom row redstone, 1k Component, redstone.</li>
